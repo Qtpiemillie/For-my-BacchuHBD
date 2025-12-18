@@ -1,0 +1,143 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me?</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Poppins, sans-serif;
+}
+
+body{
+  background:#000;
+  overflow:hidden;
+}
+
+/* GRID BACKGROUND */
+.grid-bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background-size:50px 50px;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+  animation:bgmove 8s linear infinite;
+}
+@keyframes bgmove{
+  from{background-position:0 0;}
+  to{background-position:50px 50px;}
+}
+
+/* MAIN CENTER CONTENT */
+.container{
+  height:100vh;
+  width:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.main-gif{
+  width:250px;
+  margin-bottom:20px;
+}
+.title{
+  font-size:2rem;
+  margin-bottom:20px;
+  text-shadow:0 0 15px #fff;
+}
+
+.btn-box{
+  display:flex;
+  gap:20px;
+}
+
+.btn{
+  padding:12px 30px;
+  border-radius:50px;
+  font-size:1.2rem;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.yes{
+  background:#39ff8f;
+  color:#003b12;
+  box-shadow:0 0 15px #39ff8f;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px #fff;
+}
+
+/* FLOATING GIFS */
+.floating-gif{
+  position:absolute;
+  width:80px;
+  pointer-events:none;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{ transform:translateY(100vh) scale(0.8); opacity:1; }
+  100%{ transform:translateY(-150px) scale(1.2); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="container">
+  
+  <img src="https://i.pinimg.com/originals/36/65/b2/3665b227058f4b901e62401c696bae41.gif" class="main-gif">
+
+  <h1 class="title">I LOVE U SO MUCH MY BACCHU🤗</h1>
+
+  <div class="btn-box">
+    <button class="btn yes" onclick="showFloatingGifs()">I LOVE U MORE MY MADAM JI🤗</button>
+  </div>
+
+</div>
+
+<script>
+function showFloatingGifs(){
+  for(let i=0; i<15; i++){
+    let gif = document.createElement("img");
+    gif.src = "https://i.pinimg.com/originals/de/c3/de/dec3de435f81b604f684576866a48731.gif"; // ❤️ Floating heart GIF
+    gif.classList.add("floating-gif");
+
+    // Random X position
+    gif.style.left = Math.random() * window.innerWidth + "px";
+
+    // Random delay for better effect
+    gif.style.animationDelay = (Math.random() * 1) + "s";
+
+    document.body.appendChild(gif);
+
+    // Remove after animation
+    setTimeout(() => {
+      gif.remove();
+    }, 5000);
+  }
+}
+</script>
+
+</body>
+</html>
